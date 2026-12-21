@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
@@ -121,10 +122,22 @@ export default function WorkShowcase() {
             onFocus={() => { held.current = true; restart.current(); setFocused(true); setActive(index); }}
           >
             <span className={styles.back} aria-hidden="true"><span className={styles.tab} /></span>
-            {folder.images.map((image, paperIndex) => <span className={styles.paper} key={image} data-paper={paperIndex} aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={projects.find((project) => project.slug === image)?.media} alt="" draggable="false" />
-            </span>)}
+            {folder.images.map((slug, paperIndex) => {
+              const project = projects.find((item) => item.slug === slug);
+              if (!project) return null;
+              return (
+                <span className={styles.paper} key={slug} data-paper={paperIndex} aria-hidden="true">
+                  <Image
+                    src={project.media}
+                    fill
+                    sizes="(max-width: 760px) 360px, 450px"
+                    fetchPriority="low"
+                    alt=""
+                    draggable={false}
+                  />
+                </span>
+              );
+            })}
             <span className={styles.front}><strong>{folder.name}</strong><span>Explore ↗</span></span>
           </Link>;
         })}

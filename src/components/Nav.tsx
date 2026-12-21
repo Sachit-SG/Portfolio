@@ -56,7 +56,7 @@ export default function Nav() {
       >
         Sachit Ghimire
       </a>
-      <nav className="flex items-center gap-6 text-base">
+      <nav className="flex items-center gap-3 text-base lg:gap-6">
         {links.map((link) => (
           <a
             key={link.href}
@@ -68,7 +68,7 @@ export default function Nav() {
         ))}
         <a
           href="/sachit-ghimire-cv.pdf"
-          className="rounded-[8px] bg-signal px-4 py-1.5 font-semibold text-white transition-transform hover:-translate-y-0.5"
+          className="rounded-[8px] border border-current/30 px-3 py-1.5 font-semibold lg:border-0 lg:bg-signal lg:px-4 lg:text-white transition-transform hover:-translate-y-0.5"
         >
           Resume
         </a>
