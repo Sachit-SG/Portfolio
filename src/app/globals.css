@@ -287,6 +287,22 @@ body {
   [data-hero-nav], [data-hero-stats], [data-hero-charts] { display: none; }
 }
 
+/* Leave room for the compact header and the portrait behind the name. */
+@media (width < 1280px) {
+  [data-wordmark] { top: max(5rem, 26svh - 25vw); }
+  [data-wordmark] h1 { font-size: 25vw; }
+}
+@media (width < 1280px) and (orientation: landscape) {
+  #top { min-height: max(100svh, 19rem); }
+  #top [data-px] { top: 4.5rem; }
+  [data-hero-media] { object-position: center top; }
+  [data-wordmark] { top: 4.5rem; }
+  [data-wordmark] h1 { font-size: min(25vw, 30svh); }
+  .hero-message { bottom: 5svh; }
+  #top p[data-hero-primary] { font-size: clamp(1.5rem, 8svh, 3rem); }
+  #top div[data-hero-primary] { margin-top: 1rem; }
+}
+
 /* Skills running line: when the line reaches a card (scroll-driven), its icon
    lights up red; scrolling back up returns it to grey. */
 [data-skill-card].line-reached [data-icon-draw] {

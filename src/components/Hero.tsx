@@ -88,9 +88,11 @@ export default function Hero() {
         // differ wildly (W vs I). At 99.7% viewport fill that would make the
         // wordmark jitter and overflow mid-scramble, so each letter's final
         // width is locked BEFORE any scrambling starts.
+        // Keep the scramble stable when the viewport changes (e.g. phone rotation).
+        const fontSize = parseFloat(getComputedStyle(chars[0]).fontSize);
         chars.forEach((c) => {
           c.style.display = "inline-block";
-          c.style.width = `${c.getBoundingClientRect().width}px`;
+          c.style.width = `${c.getBoundingClientRect().width / fontSize}em`;
           c.style.textAlign = "center";
         });
         intro.from(chars, {
@@ -638,7 +640,7 @@ export default function Hero() {
 
         {/* Skill meters + email tab, right. Replaces the old radial chart and
             Services card. tone="ink" for the dark hero. */}
-        <div className="absolute bottom-[11%] right-6 hidden w-[17rem] flex-col gap-3 will-change-transform lg:right-10 lg:flex">
+        <div className="absolute bottom-[11%] right-6 hidden w-[17rem] flex-col gap-3 will-change-transform lg:right-10 xl:flex">
           <div
             data-hero-fade
             data-hero-charts
@@ -662,19 +664,19 @@ export default function Hero() {
             timing — see the intro timeline. Left in the general stagger
             group they were 7th/8th of 10, so even an early absolute position
             still landed the actual clickable CTA around 1.77s in. */}
-        <div data-hero-copy className="absolute inset-x-0 bottom-[12%] flex flex-col items-center px-6 text-center will-change-transform">
+        <div data-hero-copy className="hero-message absolute inset-x-0 bottom-[12%] flex flex-col items-center px-6 max-[350px]:px-3 text-center will-change-transform">
           <p
             data-hero-fade
             data-hero-primary
-            className="font-display max-w-3xl text-4xl font-bold leading-[1.0] tracking-[-0.005em] text-[#fff5f5] sm:text-6xl"
+            className="font-display max-w-3xl text-[min(9vw,2.25rem)] font-bold leading-[1.0] tracking-[-0.005em] text-[#fff5f5] sm:text-6xl"
           >
             I build websites
-            <br className="hidden sm:block" /> and internal tools.
+            <br /> and internal tools.
           </p>
           <div
             data-hero-fade
             data-hero-primary
-            className="mt-7 flex flex-wrap items-center justify-center gap-3"
+            className="mt-7 flex flex-wrap items-center justify-center gap-3 max-[350px]:[&>a]:px-5"
           >
             <a
               href="#work"

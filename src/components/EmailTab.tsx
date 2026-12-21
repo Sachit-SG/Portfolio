@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const EMAIL = "sachitghimire2@gmail.com";
@@ -47,8 +48,9 @@ export default function EmailTab({
         className={`grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-card ${frame}`}
       >
         {imgOk ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
+            width={44}
+            height={44}
             src="/avatar-portrait.png"
             alt="Illustrated portrait of Sachit Ghimire"
             className="h-full w-full object-cover object-top"
